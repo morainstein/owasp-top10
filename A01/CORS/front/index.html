@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+  <h1>CORS</h1>
+  
+</body>
+<script>
+
+  function insereTexto(texto) {
+    const elemento = document.querySelector('h1');
+    elemento.textContent = texto;
+  }
+
+
+  fetch('http://localhost:8080/')
+    .then(response => response.json())
+      .then(data => insereTexto(data.message))
+      .catch(error => insereTexto('Error -> ' + error));
+</script>
+</html>
